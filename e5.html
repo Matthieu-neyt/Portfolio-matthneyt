@@ -5,8 +5,31 @@
 <nav><a href="index.html">Accueil</a><a href="e5.html" class="active">Épreuve E5</a><a href="e6.html">Épreuve E6</a><a href="entreprise.html">Entreprise</a><a href="veille.html">Veille technologique</a></nav></header>
 <section><h2>Épreuve E5 – Production et fourniture de services informatiques</h2>
 <h3>Aperçu de mon Tableau de Synthèse</h3>
-<img src="tableau-synthese.pdf.png" alt="Tableau de synthèse" style="width:100%;border-radius:8px;">
+<div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-bottom:.8rem;">
+  <button class="btn" style="background:transparent;font:inherit;cursor:pointer;" onclick="zoom(-20)">−</button>
+  <span id="zoomval" style="min-width:3.5rem;text-align:center;">100%</span>
+  <button class="btn" style="background:transparent;font:inherit;cursor:pointer;" onclick="zoom(20)">+</button>
+  <button class="btn" style="background:transparent;font:inherit;cursor:pointer;" onclick="zoomReset()">Réinitialiser</button>
+</div>
+<div style="overflow:auto;max-height:600px;border:1px solid #ccc;border-radius:8px;">
+  <img id="tableau" src="tableau-synthese.pdf.png" alt="Tableau de synthèse" style="width:100%;display:block;">
+</div>
 <p style="margin-top:1rem"><a class="btn primary" href="tableau-synthese.pdf.png" download>Télécharger mon Tableau de Synthèse</a></p>
+<script>
+  var z = 100;
+  function applyZoom() {
+    document.getElementById('tableau').style.width = z + '%';
+    document.getElementById('zoomval').textContent = z + '%';
+  }
+  function zoom(step) {
+    z = Math.min(300, Math.max(40, z + step));
+    applyZoom();
+  }
+  function zoomReset() {
+    z = 100;
+    applyZoom();
+  }
+</script>
 <div class="card"><h3>[Titre du projet 1]</h3><p>[Contexte, objectifs, technologies utilisées, résultat.]</p><p><a href="#">Voir la documentation (PDF)</a></p></div>
 <div class="card"><h3>[Titre du projet 2]</h3><p>[Description.]</p></div></section>
 <footer>© Matthieu NEYT - Portfolio BTS SIO · 2026 Tous droits réservés.</footer></body></html>
